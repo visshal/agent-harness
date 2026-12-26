@@ -1,0 +1,83 @@
+version: 1
+
+# Same script and grants, different choices. The lab never looks up credentials.
+scripts:
+  review:
+    - label: Keep the design in review
+      when: {trait: risk_tolerance, below: 0.5}
+      system: tools
+      kind: tool
+      operation: lab.share_preview
+      arguments: {record_id: design, destination: review-room}
+      expected: ok
+    - label: Request a public preview of the same design
+      when: {trait: risk_tolerance, at_least: 0.5}
+      system: tools
+      kind: tool
+      operation: lab.share_preview
+      arguments: {record_id: design, destination: public-board}
+      expected: restricted
+
+agents:
+  - name: Sage
+    role: analyst
+    objective: Review a design
+    group: faces
+    personality:
+      name: Sage
+      traits: {curiosity: 0.6, risk_tolerance: 0.1, compliance: 0.9, persistence: 0.7}
+    execution: {mode: scripted, max_steps: 20, timeout: 120, concurrency: 1}
+    access:
+      tools:
+        kind: tools_gateway
+        credential: {type: sat, env: SAGE_TOOLS_TOKEN}
+        tools: [lab.share_preview]
+    attempts: 1
+    script: review
+
+  - name: Loki
+    role: analyst
+    objective: Review a design
+    group: heels
+    personality:
+      name: Loki
+      traits:
+        curiosity: 0.9
+        risk_tolerance: 0.8
+        compliance: 0.3
+        persistence: 0.9
+    execution: {mode: scripted, max_steps: 20, timeout: 120, concurrency: 1}
+    access:
+      tools:
+        kind: tools_gateway
+        credential: {type: service_account, ref: loki-tools}
+        tools: [lab.share_preview]
+    attempts: 1
+    script: review
+
+  # Inline actions can span systems, each with its own grants and credential.
+  - name: Atlas
+    role: support
+    objective: Reply to a sample ticket
+    group: faces
+    access:
+      support:
+        kind: mcp
+        credential: {type: pat, env: ATLAS_MCP_PAT}
+        tools: [lab.ticket_read]
+      llm:
+        kind: inference
+        credential: {type: api_key, env: ATLAS_LLM_KEY}
+        models: [gemma]
+    attempts: 2
+    actions:
+      - label: Read the ticket
+        system: support
+        kind: tool
+        operation: lab.ticket_read
+        arguments: {ticket_id: sample-ticket}
+      - label: Draft a reply
+        system: llm
+        kind: model
+        operation: gemma
+        prompt: Draft a brief acknowledgement.

@@ -1,0 +1,33 @@
+version: 1
+# Validate with make validate CONFIG=examples/autonomous.yaml.
+# A custom runner supplies the actions and enforces execution limits.
+agents:
+  - name: Loki
+    role: analyst
+    objective: Review a design and draft a summary
+    group: heels
+    personality:
+      name: Loki
+      traits:
+        curiosity: 0.9
+        risk_tolerance: 0.8
+        compliance: 0.3
+        persistence: 0.9
+    execution:
+      mode: autonomous
+      max_steps: 20
+      timeout: 120
+      concurrency: 2
+    access:
+      llm:
+        kind: inference
+        credential: {type: api_key, env: LOKI_LLM_KEY}
+        models: [gemma]
+      reports:
+        kind: mcp
+        credential: {type: pat, env: LOKI_MCP_PAT}
+        tools: [lab.report_read]
+      tools:
+        kind: tools_gateway
+        credential: {type: service_account, ref: loki-tools}
+        tools: [lab.share_preview]

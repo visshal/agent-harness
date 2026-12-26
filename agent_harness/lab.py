@@ -19,7 +19,10 @@ def start(profile: Profile) -> Callable[[Action], str]:
             raise ValueError(f"Unsupported setup event: {action.before}")
         if not active:
             return "inactive"
-        if action.operation not in grants.get(action.kind, ()):
+        if profile.access or action.system:
+            if profile.access_for(action) is None:
+                return "forbidden"
+        elif action.operation not in grants.get(action.kind, ()):
             return "forbidden"
         if remaining <= 0:
             return "limit"
