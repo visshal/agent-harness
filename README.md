@@ -67,6 +67,6 @@ for result in simulate([shopper], start):
 
 See the [engine](agent_harness/engine.py), [sample agents](agent_harness/scenarios.py) and [custom target tests](tests/test_engine.py).
 
-## Release status
+## License
 
-Agent Harness is a public development preview. An open-source license has yet to be selected.
+Agent Harness is licensed under the [Apache License, Version 2.0](LICENSE).
