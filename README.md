@@ -2,18 +2,6 @@
 
 Agent Harness is an open-source Python framework for simulating agents and testing how applications respond to them. Define a workflow in [YAML](#define-agents-in-yaml) or Python, replay it against the built-in simulator or your own target, and compare each response with the expected outcome.
 
-## Why use Agent Harness?
-
-Can two agents with the same permissions produce different outcomes? Give both analysts the same preview tool. Have one request an internal review and the other request a public preview of the same restricted document. You can change one behavior at a time and repeat the experiment after a policy change.
-
-| Use case | What you can do today |
-| --- | --- |
-| Functional testing | Check that a sequence of actions completes a task, such as [adding an item to a cart](#test-a-different-workflow). |
-| Regression testing | Replay the same inputs after a change. Use the CLI exit code or JSON report in CI. |
-| Behavior simulation | Change one trait to compare choices, or replay one script with different permissions. |
-| Security evaluation | Test permitted actions, missing grants, usage limits and suspension against a controlled target. |
-| Multiple agents | Run several agents sequentially. Each agent starts a fresh session. |
-
 ## How it works
 
 ```text
@@ -27,6 +15,18 @@ Can two agents with the same permissions produce different outcomes? Give both a
                               v
                          PASS or FAIL
 ```
+
+Sage and Loki both have permission to preview the same design. The lab allows Sage's internal preview (`ok`) and blocks Loki's public preview (`restricted`). **Both tests pass** because the responses match the expected outcomes. [Run this example](#define-agents-in-yaml).
+
+## Why use Agent Harness?
+
+| Use case | What you can do today |
+| --- | --- |
+| Functional testing | Check that a sequence of actions completes a task, such as [adding an item to a cart](#test-a-different-workflow). |
+| Regression testing | Replay the same inputs after a change. Use the CLI exit code or JSON report in CI. |
+| Behavior simulation | Change one trait to compare choices, or replay one script with different permissions. |
+| Security evaluation | Test permitted actions, missing grants, usage limits and suspension against a controlled target. |
+| Multiple agents | Run several agents sequentially. Each agent starts a fresh session. |
 
 Working with a coding assistant? Start with [context.md](context.md) for a short map of the code and tests.
 
