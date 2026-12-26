@@ -4,19 +4,14 @@ Agent Harness is an open-source Python framework for simulating agents and testi
 
 ## How it works
 
-```text
-+----------------+    profile + actions    +----------------+
-| Scripted agent | ----------------------> |     Target     |
-|  Face or Heel  |                         |   Lab or app   |
-+----------------+                         +----------------+
-        |                                           |
-        +-- expected --> [ Compare ] <-- observed --+
-                              |
-                              v
-                         PASS or FAIL
-```
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/preview.png">
+  <img src="docs/preview.gif" width="100%" alt="Sage's internal design preview is allowed. Loki's public preview is restricted. Both tests pass.">
+</picture>
 
-Sage and Loki both have permission to preview the same design. The lab allows Sage's internal preview (`ok`) and blocks Loki's public preview (`restricted`). **Both tests pass** because the responses match the expected outcomes. [Run this example](#define-agents-in-yaml).
+Sage and Loki both have permission to preview the same design. The lab allows Sage's internal preview (`ok`) and blocks Loki's public preview (`restricted`). **Both tests pass** because the responses match the expected outcomes.
+
+[Run this example](#define-agents-in-yaml) · [Watch the GIF](docs/preview.gif) · [View the still image](docs/preview.png)
 
 ## Why use Agent Harness?
 
@@ -263,6 +258,8 @@ Future work under consideration includes personalities that choose actions dynam
 ## Contributing
 
 Start with a small, reproducible scenario and its expected results. Run `make setup` and `make test` to include the YAML tests, then `make demo` and `make run` to check both examples. Use synthetic data in shared examples and reports.
+
+To regenerate the README diagram after setup, install the optional drawing library with `.venv/bin/python -m pip install 'Pillow>=10.1'` and run `make diagram`. The [renderer](docs/render_preview.py) replays Sage and Loki from [examples/agents.yaml](examples/agents.yaml) and checks both results before writing the GIF and PNG.
 
 ## License
 

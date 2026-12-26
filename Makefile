@@ -1,7 +1,7 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 CONFIG ?= examples/agents.yaml
 
-.PHONY: help demo faces heels report test setup validate run
+.PHONY: help demo faces heels report test setup validate run diagram
 
 help:
 	@printf '%s\n' \
@@ -12,7 +12,8 @@ help:
 		'make test    Run the offline tests' \
 		'make setup   Install the optional YAML dependencies in .venv' \
 		'make validate  Validate CONFIG=examples/agents.yaml without running agents' \
-		'make run       Replay CONFIG=examples/agents.yaml in memory'
+		'make run       Replay CONFIG=examples/agents.yaml in memory' \
+		'make diagram   Rebuild the README preview (requires YAML support and Pillow)'
 
 setup:
 	@if [ ! -x .venv/bin/python ]; then "$(PYTHON)" -m venv .venv; fi
@@ -32,3 +33,6 @@ demo faces heels report:
 
 test:
 	"$(PYTHON)" -m unittest discover -s tests -v
+
+diagram:
+	"$(PYTHON)" -m docs.render_preview
